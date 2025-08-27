@@ -1,0 +1,28 @@
+package com.aakash.ecommerce.ecommerce_api.controller;
+
+import com.aakash.ecommerce.ecommerce_api.dto.UserResponse;
+import com.aakash.ecommerce.ecommerce_api.model.User;
+import com.aakash.ecommerce.ecommerce_api.service.UserService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+
+@RestController
+public class UserController {
+    @Autowired
+    UserService service;
+
+    @GetMapping("getUsers")
+    public List<UserResponse> getUsers(){
+        return service.getUsers();
+    }
+
+    @PostMapping("register")
+    public UserResponse register(@RequestBody User user){
+        return service.addUser(user);
+    }
+}
