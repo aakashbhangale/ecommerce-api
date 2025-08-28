@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 public class ProductController {
@@ -15,6 +16,11 @@ public class ProductController {
     @GetMapping("getProducts")
     public List<Product> getProducts(){
         return service.getProduct();
+    }
+
+    @GetMapping("getProduct/{id}")
+    public Optional<Product> getProduct(@PathVariable Integer id){
+        return service.getProductById(id);
     }
 
     @PostMapping("addProduct")

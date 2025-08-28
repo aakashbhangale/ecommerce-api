@@ -14,7 +14,7 @@ public class Product {
     private Integer productId;
     private String productName;
     private String productDescription;
-    private BigDecimal price;
+    private Integer price;
     private String category;
     private Integer quantity;
 
@@ -42,11 +42,11 @@ public class Product {
         this.productDescription = productDescription;
     }
 
-    public BigDecimal getPrice() {
+    public Integer getPrice() {
         return price;
     }
 
-    public void setPrice(BigDecimal price) {
+    public void setPrice(Integer price) {
         this.price = price;
     }
 
