@@ -2,13 +2,16 @@ package com.aakash.ecommerce.ecommerce_api.controller;
 
 import com.aakash.ecommerce.ecommerce_api.model.Product;
 import com.aakash.ecommerce.ecommerce_api.service.ProductService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Optional;
 
 @RestController
+@Validated
 public class ProductController {
     @Autowired
     ProductService service;
@@ -24,7 +27,7 @@ public class ProductController {
     }
 
     @PostMapping("addProduct")
-    public Product addProduct(@RequestBody Product request){
+    public Product addProduct(@Valid @RequestBody Product request){
         return service.addProduct(request);
     }
 
@@ -34,7 +37,7 @@ public class ProductController {
     }
 
     @PutMapping("updateProduct")
-    public Product updateProduct(@RequestBody Product product){
+    public Product updateProduct(@Valid @RequestBody Product product){
         return service.update(product);
     }
 }
