@@ -12,6 +12,7 @@ import java.util.Optional;
 
 @RestController
 @Validated
+@RequestMapping("/admin")
 public class ProductController {
     @Autowired
     ProductService service;
