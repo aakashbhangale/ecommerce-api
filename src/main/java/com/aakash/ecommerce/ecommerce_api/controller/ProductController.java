@@ -1,5 +1,6 @@
 package com.aakash.ecommerce.ecommerce_api.controller;
 
+import com.aakash.ecommerce.ecommerce_api.exception.ResourceNotFoundException;
 import com.aakash.ecommerce.ecommerce_api.model.Product;
 import com.aakash.ecommerce.ecommerce_api.service.ProductService;
 import jakarta.validation.Valid;
@@ -24,7 +25,7 @@ public class ProductController {
 
     @GetMapping("getProduct/{id}")
     public Optional<Product> getProduct(@PathVariable Integer id){
-        return service.getProductById(id);
+        return Optional.ofNullable(service.getProductById(id).orElseThrow(() -> new ResourceNotFoundException("Product not found with id: " + id)));
     }
 
     @PostMapping("addProduct")
